@@ -1,0 +1,148 @@
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  background-color: #ffffff;
+  border: 2px solid #e0e5e8;
+  border-radius: 14px;
+
+  overflow: hidden;
+  min-width: 0;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.discount-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+
+  background-color: #172631;
+  color: white;
+
+  padding: 3px 9px;
+  border-radius: 5px;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.product-image {
+  height: 115px;
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #f2e8ea;
+  padding: 15px;
+
+  cursor: pointer;
+}
+.product-image:hover {
+  opacity: 85%;
+  background-color: #b7b0b2;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  padding: 12px;
+}
+
+.product-category {
+  color: #16768a;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.product-title {
+  color: #1c2935;
+  font-size: 14px;
+  font-weight: 700;
+
+  margin: 0;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.product-price {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.current-price {
+  color: #172631;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.old-price {
+  color: #92999f;
+  font-size: 11px;
+  text-decoration: line-through;
+}
+
+.product-rating {
+  color: #4e5963;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.cart-button {
+  width: 100%;
+  padding: 9px;
+
+  border: none;
+  border-radius: 9px;
+
+  background-color: #08758b;
+  color: white;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.cart-button:hover:not(:disabled) {
+  background-color: #075d70;
+}
+
+.cart-button.in-cart {
+  background-color: #e2eff1;
+  color: #08758b;
+  border: 2px solid #b7d5dc;
+}
+
+.cart-button:disabled {
+  background-color: #aeb8bd;
+  cursor: not-allowed;
+}
