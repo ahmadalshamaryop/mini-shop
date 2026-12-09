@@ -1,3 +1,4 @@
+
 .cart-sidebar {
   flex: 0 0 0;
   width: 0;
@@ -130,6 +131,17 @@
 
 .cart-total strong {
   font-size: 21px;
+}
+
+.cart-discount {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 16px;
+
+  color: rgba(57, 57, 255, 0.743);
+  font-size: 17px;
 }
 
 .checkout-button {

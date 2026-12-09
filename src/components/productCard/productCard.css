@@ -59,7 +59,7 @@
 .product-info {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 11px;
 
   padding: 12px;
 }

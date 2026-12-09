@@ -1,0 +1,112 @@
+.checkout-dialog {
+  width: min(420px, calc(100vw - 32px));
+  padding: 24px;
+  border: none;
+  border-radius: 16px;
+  background: #fcfbf8;
+  color: #12263a;
+}
+
+.checkout-dialog::backdrop {
+  background: rgba(18, 38, 58, 0.5);
+}
+
+.checkout-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.checkout-header h2,
+.checkout-success h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.checkout-close {
+  border: none;
+  background: none;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.checkout-dialog label {
+  display: block;
+  margin-bottom: 14px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.checkout-dialog input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 6px;
+  padding: 14px 16px;
+  border: 2px solid #c5d3da;
+  border-radius: 12px;
+  background: #fff;
+  font: inherit;
+  font-weight: 400;
+}
+
+.checkout-dialog input:focus-visible {
+  outline: 3px solid rgba(15, 122, 148, 0.25);
+  border-color: #0f7a94;
+}
+
+.checkout-dialog input[aria-invalid="true"] {
+  border-color: #c0392b;
+  background: #fff3f3;
+}
+
+.checkout-dialog small {
+  display: block;
+  margin-top: 6px;
+  color: #a32020;
+  font-weight: 400;
+}
+
+.checkout-submit {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: #0f7a94;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.checkout-submit:disabled {
+  background: #9bc4d0;
+  cursor: not-allowed;
+}
+
+.checkout-hint {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: #5f7180;
+}
+
+.checkout-success {
+  text-align: center;
+}
+
+.checkout-check {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: #0f7a94;
+  color: #fff;
+  font-size: 1.8rem;
+  line-height: 56px;
+}
+
+.checkout-success p {
+  margin: 8px 0 20px;
+  color: #5f7180;
+}

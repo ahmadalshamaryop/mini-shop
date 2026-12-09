@@ -2,13 +2,10 @@ import { useEffect, useState } from "react";
 import ProductCard from "../../components/productCard/productCard";
 import type { ProductI } from "../../interfaces/product.interface";
 import "./products.css";
-
-interface ProductsResponse {
-  products: ProductI[];
-  total: number;
-  skip: number;
-  limit: number;
-}
+import { useDebounce } from "../../hooks/useDebounce";
+import { getProducts } from "../../api/products.api";
+import Pagination from "../../components/shared/pagination";
+import CategoryFilter from "../../components/categoriesFilter/categoriesFilter";
 
 interface ProductsProps {
   products: ProductI[];
@@ -29,64 +26,80 @@ export default function Products({
   totalCartItems,
 }: ProductsProps) {
   const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("");
+  const [page, setPage] = useState(1);
   const [totalProducts, setTotalProducts] = useState(0);
+  const debouncedSearch = useDebounce(search.trim(), 500);
+  const limit = 24;
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    setTimeout(async () => {
+    const controller = new AbortController();
+
+    async function fetchProducts() {
       try {
         setLoading(true);
         setError("");
 
-        const searchValue = search.trim();
-
-        let url = "https://dummyjson.com/products?limit=24";
-
-        if (searchValue !== "") {
-          url = `https://dummyjson.com/products/search?q=${searchValue}&limit=24`;
-        }
-
-        const response = await fetch(url);
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch products");
-        }
-
-        const data: ProductsResponse = await response.json();
+        const data = await getProducts(
+          debouncedSearch,
+          page,
+          limit,
+          controller.signal,
+          category,
+        );
 
         onProductsLoaded(data.products);
         setTotalProducts(data.total);
+        setLoading(false);
       } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError")
+          return;
+
         setError(
           error instanceof Error ? error.message : "Something went wrong",
         );
-      } finally {
         setLoading(false);
       }
-    }, 700);
-  }, [search, onProductsLoaded]);
+    }
+
+    fetchProducts();
+
+    return () => controller.abort();
+  }, [debouncedSearch, page, category]);
 
   return (
     <div className="page">
       <header className="header">
         <h1 className="logo">MiniShop</h1>
 
-        <div className="actionsContainer">
-          <input
-            type="text"
-            placeholder="Search products..."
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-          />
+        <input
+          type="text"
+          placeholder="Search products..."
+          value={search}
+          onChange={(event) => {
+            setSearch(event.target.value);
+            setCategory("");
+            setPage(1);
+          }}
+        />
 
-          <button className="cartButton" onClick={onToggleCart}>
-            Cart
-            <span className="cartCount">{totalCartItems}</span>
-          </button>
-        </div>
+        <button className="cartButton" onClick={onToggleCart}>
+          Cart
+          <span className="cartCount">{totalCartItems}</span>
+        </button>
       </header>
+
+      <CategoryFilter
+        selected={category}
+        onChange={(slug) => {
+          setCategory(slug);
+          setSearch("");
+          setPage(1);
+        }}
+      />
 
       <main className="main">
         <p className="resultsCount">
@@ -105,7 +118,12 @@ export default function Products({
         ) : error ? (
           <p className="error">{error}</p>
         ) : products.length === 0 ? (
-          <p className="emptyMessage">No products found.</p>
+          <div>
+            <p className="emptyMessage">No products found.</p>
+            <p className="emptyMessage">
+              Nothing matchs "{search}" for search.
+            </p>
+          </div>
         ) : (
           <div className="productsGrid">
             {products.map((product) => (
@@ -118,6 +136,12 @@ export default function Products({
             ))}
           </div>
         )}
+
+        <Pagination
+          currentPage={page}
+          totalPages={Math.ceil(totalProducts / limit)}
+          onPageChange={setPage}
+        />
       </main>
     </div>
   );

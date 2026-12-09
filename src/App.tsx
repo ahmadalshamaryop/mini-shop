@@ -5,6 +5,7 @@ import Products from "./pages/products/products";
 import ShoppingCart from "./components/shppingCart/shoppingCart";
 import { useState } from "react";
 import type { ProductI } from "./interfaces/product.interface";
+import { discountPrice } from "./helpers/helper";
 
 function App() {
   const [products, setProducts] = useState<ProductI[]>([]);
@@ -19,8 +20,11 @@ function App() {
   const cartProducts = products.filter((p) => cart[p.id] > 0);
 
   let cartTotal = 0;
+  let totalDiscount = 0;
   for (const p of cartProducts) {
-    const price = p.price - (p.price * p.discountPercentage) / 100;
+    const discountedPrice = discountPrice(p.price, p.discountPercentage);
+    totalDiscount += discountedPrice;
+    const price = p.price - discountedPrice;
     cartTotal += price * cart[p.id];
   }
 
@@ -77,7 +81,9 @@ function App() {
         cart={cart}
         products={cartProducts}
         cartTotal={cartTotal}
+        totalDiscount={totalDiscount}
         onUpdateQuantity={updateCartQuantity}
+        onOrderComplete={setCart}
         onClose={() => setIsCartOpen(false)}
       />
     </div>

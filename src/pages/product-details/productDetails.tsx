@@ -3,6 +3,7 @@ import type { ProductI } from "../../interfaces/product.interface";
 import "./productDetails.css";
 import { useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
+import { discountPrice } from "../../helpers/helper";
 
 function ProductDetails() {
   const { id } = useParams<{ id: string }>();
@@ -14,7 +15,7 @@ function ProductDetails() {
   const [error, setError] = useState("");
 
   function goBack() {
-    navigate("/products");
+    navigate(-1);
   }
 
   useEffect(() => {
@@ -76,7 +77,7 @@ function ProductDetails() {
   }
 
   const discountedPrice =
-    product.price - (product.price * product.discountPercentage) / 100;
+    product.price - discountPrice(product.price, product.discountPercentage);
 
   return (
     <div className="page">

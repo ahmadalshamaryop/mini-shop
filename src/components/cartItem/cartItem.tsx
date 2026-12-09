@@ -1,3 +1,4 @@
+import { discountPrice } from "../../helpers/helper";
 import type { ProductI } from "../../interfaces/product.interface";
 import "./cartItem.css";
 
@@ -13,7 +14,7 @@ export default function CartItem({
   onUpdateQuantity,
 }: CartItemProps) {
   const discountedPrice =
-    product.price - (product.price * product.discountPercentage) / 100;
+    product.price - discountPrice(product.price, product.discountPercentage);
 
   const subtotal = discountedPrice * quantity;
 

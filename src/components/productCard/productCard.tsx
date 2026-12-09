@@ -1,6 +1,7 @@
+import { discountPrice } from "../../helpers/helper";
 import { ProductI } from "../../interfaces/product.interface";
-import { useNavigate } from "react-router-dom";
 import "./productCard.css";
+import { Link } from "react-router-dom";
 
 export interface ProductCardProps {
   product: ProductI;
@@ -14,14 +15,9 @@ export default function ProductCard({
   onAddToCart,
 }: ProductCardProps) {
   const discountedPrice =
-    product.price - (product.price * product.discountPercentage) / 100;
+    product.price - discountPrice(product.price, product.discountPercentage);
 
   const hasDiscount = product.discountPercentage > 0;
-  const navigate = useNavigate();
-
-  function navigateToDetails() {
-    navigate(`/product/${product.id}`, { replace: true });
-  }
 
   return (
     <div className="product-card">
@@ -31,9 +27,13 @@ export default function ProductCard({
         </span>
       )}
 
-      <div onClick={navigateToDetails} className="product-image">
+      <Link
+        to={`/product/${product.id}`}
+        id="product-image"
+        className="product-image"
+      >
         <img src={product.thumbnail || product.images[0]} alt={product.title} />
-      </div>
+      </Link>
 
       <div className="product-info">
         <span className="product-category">{product.category}</span>
@@ -49,7 +49,7 @@ export default function ProductCard({
             )}
           </div>
 
-          <span className="product-rating">★ {product.rating.toFixed(1)}</span>
+          <span className="product-rating">★{product.rating.toFixed(1)}</span>
         </div>
 
         <button
